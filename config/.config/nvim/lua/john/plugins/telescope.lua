@@ -1,6 +1,10 @@
 return {
   "nvim-telescope/telescope.nvim",
   branch = "master", -- 0.1.x previewer uses removed treesitter API (ft_to_lang); master uses native vim.treesitter
+  -- Load at startup. remote-nvim.nvim ships a lazy.lua that marks telescope
+  -- as `lazy = true`; without this override the <leader>f keymaps below are
+  -- never set.
+  lazy = false,
 
   dependencies = {
     "nvim-lua/plenary.nvim",
