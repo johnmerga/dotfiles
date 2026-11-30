@@ -1,0 +1,35 @@
+# betterlockscreen config — Nord palette, matching the i3 bar.
+# After changing dim/blur levels run:  lock --refresh
+
+display_on=0
+span_image=false
+lock_timeout=300
+fx_list=(dimblur)
+dim_level=45
+blur_level=2
+quiet=true
+
+# theme (colours are RRGGBBAA)
+loginbox=2e3440b3
+loginshadow=00000000
+locktext="Type password to unlock"
+font="Adwaita Sans"
+ringcolor=eceff4ff
+insidecolor=00000000
+separatorcolor=00000000
+ringvercolor=88c0d0ff
+insidevercolor=00000000
+ringwrongcolor=bf616aff
+insidewrongcolor=bf616a55
+timecolor=eceff4ff
+time_format="%H:%M"
+greetercolor=d8dee9ff
+layoutcolor=d8dee9ff
+keyhlcolor=88c0d0ff
+bshlcolor=ebcb8bff
+veriftext="Verifying…"
+verifcolor=88c0d0ff
+wrongtext="Wrong password"
+wrongcolor=bf616aff
+modifcolor=ebcb8bff
+bgcolor=2e3440ff

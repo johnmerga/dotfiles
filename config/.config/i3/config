@@ -79,9 +79,16 @@ exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 # The combination of xss-lock, nm-applet and pactl is a popular choice, so
 # they are included here as an example. Modify as you see fit.
 
-# xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
-# screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+# xss-lock grabs a logind suspend inhibit lock and locks the screen before
+# suspend. The locker is dotfiles/bin/bin/lock: betterlockscreen (blurred
+# wallpaper + clock) where installed, plain i3lock otherwise.
+exec --no-startup-id xss-lock --transfer-sleep-lock -- $HOME/bin/lock
+
+# Lock the screen now.
+bindsym $mod+Shift+x exec --no-startup-id $HOME/bin/lock
+
+# Pick a fresh random wallpaper for the lock screen at each login.
+exec --no-startup-id $HOME/bin/lock --refresh
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.

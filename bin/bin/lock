@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# lock — lock the screen; used by the i3 keybinding and by xss-lock.
+#
+#   lock            lock now (blocks until unlocked, which xss-lock needs)
+#   lock --refresh  pick a new random wallpaper for the lock screen and
+#                   rebuild betterlockscreen's cache (takes a few seconds)
+#
+# Uses betterlockscreen where it is installed (Arch) and falls back to plain
+# i3lock elsewhere (Ubuntu), so the shared i3 config works on both.
+
+WALLPAPERS="${LOCK_WALLPAPERS:-$HOME/Pictures/background}"
+EFFECT=dimblur
+
+if ! command -v betterlockscreen >/dev/null 2>&1; then
+    [ "$1" = "--refresh" ] && exit 0
+    exec i3lock --nofork --color 2e3440
+fi
+
+if [ "$1" = "--refresh" ]; then
+    [ -d "$WALLPAPERS" ] || exit 0
+    exec betterlockscreen --quiet --update "$WALLPAPERS" --fx dimblur
+fi
+
+# No cache yet (first run): build it so we never lock to a blank screen.
+if [ ! -d "$HOME/.cache/betterlockscreen/current" ] && [ -d "$WALLPAPERS" ]; then
+    betterlockscreen --quiet --update "$WALLPAPERS" --fx dimblur
+fi
+
+exec betterlockscreen --quiet --lock "$EFFECT"
